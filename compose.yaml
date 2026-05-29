@@ -1,0 +1,50 @@
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: two-hand-note-wheel:latest
+    working_dir: /app
+    command: python main_ml.py
+    stdin_open: true
+    tty: true
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/snd:/dev/snd
+    profiles: ["demo"]
+
+  collect:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: two-hand-note-wheel:latest
+    working_dir: /app
+    command: python collect_data.py
+    stdin_open: true
+    tty: true
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      - /dev/video0:/dev/video0
+    profiles: ["collect"]
+
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: two-hand-note-wheel:latest
+    working_dir: /app
+    command: python scripts/train_model.py
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+    profiles: ["train"]

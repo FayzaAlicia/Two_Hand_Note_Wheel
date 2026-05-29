@@ -1,0 +1,11 @@
+.venv
+.idea
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+*.ipynb
+models/*.pt
+data/
